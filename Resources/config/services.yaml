@@ -14,12 +14,15 @@ services:
 
   # Intuition i18n library.
   # The service class is a subclass of Intuition.
+  # Lazy-loaded because Intuition requires a session, which shouldn't be forced unless required.
   Krinkle\Intuition\Intuition:
+    class: Wikimedia\ToolforgeBundle\Service\Intuition
     factory: ['Wikimedia\ToolforgeBundle\Service\Intuition', serviceFactory]
     arguments:
       - "@request_stack"
       - "%kernel.project_dir%"
       - "%toolforge.intuition.domain%"
+    lazy: true
 
   Wikimedia\ToolforgeBundle\Logger\WebRequestProcessor:
     tags: { name: monolog.processor }

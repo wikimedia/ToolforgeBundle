@@ -38,15 +38,13 @@ class Intuition extends KrinkleIntuition
             $sessionLang = false;
             if ($currentRequest->hasSession()) {
                 $session = $currentRequest->getSession();
-                if ($session->isStarted()) {
-                    $sessionLang = $session->get('lang');
-                    if (!$queryLang && !empty($sessionLang)) {
-                        $useLang = $sessionLang;
-                    }
-                    // Save the language to the session.
-                    if ($session->get('lang') !== $useLang) {
-                        $session->set('lang', $useLang);
-                    }
+                $sessionLang = $session->get('lang');
+                if (!$queryLang && !empty($sessionLang)) {
+                    $useLang = $sessionLang;
+                }
+                // Save the language to the session.
+                if ($session->get('lang') !== $useLang) {
+                    $session->set('lang', $useLang);
                 }
             }
         }
