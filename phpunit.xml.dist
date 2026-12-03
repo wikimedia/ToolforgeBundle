@@ -14,4 +14,8 @@
         </testsuite>
     </testsuites>
 
+    <php>
+        <server name="SYMFONY_DEPRECATIONS_HELPER" value="max[indirect]=999999&amp;max[self]=0&amp;max[direct]=0" />
+    </php>
+
 </phpunit>
