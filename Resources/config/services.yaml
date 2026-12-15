@@ -1,11 +1,21 @@
 services:
 
-  MediaWiki\OAuthClient\Client:
-    factory: [ 'MediaWiki\OAuthClient\Client', newFromKeyAndSecret ]
+  toolforge.oauth.consumer:
+    class: MediaWiki\OAuthClient\Consumer
     arguments:
-      - '%toolforge.oauth.url%'
       - '%toolforge.oauth.consumer_key%'
       - '%toolforge.oauth.consumer_secret%'
+
+  MediaWiki\OAuthClient\ClientConfig:
+    arguments:
+      - '%toolforge.oauth.url%'
+    calls:
+      - setConsumer: [ '@toolforge.oauth.consumer' ]
+      - setUserAgent: [ '%toolforge.oauth.user_agent%' ]
+
+  MediaWiki\OAuthClient\Client:
+    arguments:
+      - '@MediaWiki\OAuthClient\ClientConfig'
 
   Wikimedia\ToolforgeBundle\Controller\AuthController:
     tags: [ 'controller.service_arguments' ]
