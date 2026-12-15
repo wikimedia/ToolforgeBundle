@@ -96,6 +96,7 @@ Then connect these to your application's config with the following in `config/pa
       oauth:
         consumer_key: '%env(OAUTH_KEY)%'
         consumer_secret: '%env(OAUTH_SECRET)%'
+        user_agent: 'MyCoolTool/1.0 (https://mycooltool.toolforge.org; tools.mycooltool@toolforge.org)'
 
 If you need to authenticate to a different wiki,
 you can also set the `toolforge.oauth.url` parameter

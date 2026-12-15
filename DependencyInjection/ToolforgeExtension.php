@@ -26,6 +26,7 @@ class ToolforgeExtension extends Extension implements PrependExtensionInterface
         $container->setParameter('toolforge.oauth.consumer_key', $config['oauth']['consumer_key']);
         $container->setParameter('toolforge.oauth.consumer_secret', $config['oauth']['consumer_secret']);
         $container->setParameter('toolforge.oauth.logged_in_user', $config['oauth']['logged_in_user']);
+        $container->setParameter('toolforge.oauth.user_agent', $config['oauth']['user_agent']);
         $container->setParameter('toolforge.intuition.domain', $config['intuition']['domain']);
 
         // Load services.
